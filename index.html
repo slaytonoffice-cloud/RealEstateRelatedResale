@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Related: Agent Resale License</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8862B;
+    --green: #6BAE3D;
+    --dark: #333333;
+    --white: #FFFFFF;
+    --cream: #FDF8F3;
+    --light-green: #F0F7EA;
+    --light-orange: #FEF4EA;
+    --border: #E8E0D8;
+    --text-muted: #7A6F67;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 28px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .tag--orange { background: var(--light-orange); color: var(--orange); }
+  .tag--green { background: var(--light-green); color: var(--green); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-block;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+  .btn--primary {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .btn--primary:hover { box-shadow: 0 8px 30px rgba(232,134,43,0.35); }
+
+  .btn--green {
+    background: var(--green);
+    color: var(--white);
+  }
+  .btn--green:hover { box-shadow: 0 8px 30px rgba(107,174,61,0.35); }
+
+  .btn--outline {
+    background: transparent;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-cta { font-size: 14px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--dark);
+    padding: 100px 28px 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,134,43,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(107,174,61,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-size: clamp(17px, 2.2vw, 20px);
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+    margin: 0 auto 44px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .hero-price-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 16px;
+    font-weight: 400;
+  }
+
+  /* ─── SOCIAL PROOF BAR ─── */
+  .proof-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 28px;
+    text-align: center;
+  }
+
+  .proof-bar p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .proof-bar strong { color: var(--dark); font-weight: 600; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 90px 0; }
+
+  /* ─── PROBLEM ─── */
+  .problem { background: var(--white); }
+
+  .problem h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 28px;
+    color: var(--dark);
+  }
+
+  .problem h2 em { font-style: italic; color: var(--orange); }
+
+  .problem-intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--dark);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .problem p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .problem-callout {
+    background: var(--light-orange);
+    border-left: 4px solid var(--orange);
+    padding: 28px 32px;
+    border-radius: 0 12px 12px 0;
+    margin: 44px 0;
+  }
+
+  .problem-callout p {
+    font-size: 19px;
+    font-family: 'DM Serif Display', serif;
+    color: var(--dark);
+    line-height: 1.5;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* ─── SHIFT ─── */
+  .shift {
+    background: var(--dark);
+    text-align: center;
+    padding: 80px 28px;
+  }
+
+  .shift h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    max-width: 720px;
+    margin: 0 auto 24px;
+  }
+
+  .shift h2 em { font-style: italic; color: var(--orange); }
+
+  .shift p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── SOLUTION ─── */
+  .solution { background: var(--cream); }
+
+  .solution h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+
+  .solution p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .solution-highlight {
+    font-size: 20px;
+    font-family: 'DM Serif Display', serif;
+    color: var(--dark);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how { background: var(--white); }
+
+  .how h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--dark);
+  }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  @media (max-width: 700px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  .step {
+    text-align: center;
+    padding: 40px 28px;
+    background: var(--cream);
+    border-radius: 16px;
+    position: relative;
+  }
+
+  .step-number {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .step p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── DIGITAL MAYOR ─── */
+  .mayor {
+    background: var(--light-green);
+    border-top: 1px solid #D4ECC4;
+    border-bottom: 1px solid #D4ECC4;
+  }
+
+  .mayor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .mayor-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .mayor h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+
+  .mayor h2 em { font-style: italic; color: var(--green); }
+
+  .mayor p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #4A5E3A;
+    margin-bottom: 20px;
+  }
+
+  .mayor-quote {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 4px 24px rgba(107,174,61,0.12);
+  }
+
+  .mayor-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.5;
+    margin: 0 0 20px;
+  }
+
+  .mayor-quote cite {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── WHAT'S INCLUDED ─── */
+  .included { background: var(--white); }
+
+  .included h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+    color: var(--dark);
+  }
+
+  .included-intro {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 56px;
+    line-height: 1.65;
+  }
+
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .kit-grid { grid-template-columns: 1fr; }
+  }
+
+  .kit-item {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 28px 28px 28px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .kit-item:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 20px rgba(232,134,43,0.1);
+  }
+
+  .kit-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--light-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .kit-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .kit-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── REACH OUT ─── */
+  .reachout { background: var(--dark); }
+
+  .reachout h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .reachout h2 em { font-style: italic; color: var(--orange); }
+
+  .reachout-intro {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 650px) {
+    .scenarios { grid-template-columns: 1fr; }
+  }
+
+  .scenario {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px;
+    transition: background 0.2s ease;
+  }
+
+  .scenario:hover { background: rgba(255,255,255,0.08); }
+
+  .scenario h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .scenario p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+  }
+
+  /* ─── WHO IT'S FOR ─── */
+  .forwhom { background: var(--cream); }
+
+  .forwhom h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 52px;
+    color: var(--dark);
+  }
+
+  .forwhom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 650px) {
+    .forwhom-grid { grid-template-columns: 1fr; }
+  }
+
+  .forwhom-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    border: 1px solid var(--border);
+  }
+
+  .forwhom-card.yes { border-top: 4px solid var(--green); }
+  .forwhom-card.no { border-top: 4px solid #E0D8D0; }
+
+  .forwhom-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .forwhom-card.yes h3 { color: var(--green); }
+  .forwhom-card.no h3 { color: var(--text-muted); }
+
+  .check-list { list-style: none; }
+
+  .check-list li {
+    font-size: 15px;
+    color: var(--dark);
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .check-list li:last-child { border-bottom: none; }
+
+  .check-list li::before {
+    flex-shrink: 0;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  .forwhom-card.yes .check-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .forwhom-card.no .check-list li::before { content: '×'; color: #C4B8B0; font-weight: 700; }
+
+  /* ─── FAQ ─── */
+  .faq { background: var(--white); }
+
+  .faq h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 52px;
+    color: var(--dark);
+  }
+
+  .faq-list { max-width: 720px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0;
+  }
+
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+
+  .faq-q {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .faq-a {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* ─── PRICING / CTA ─── */
+  .pricing {
+    background: var(--dark);
+    text-align: center;
+    padding: 100px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,134,43,0.12) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .pricing-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+  .pricing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .pricing h2 em { font-style: italic; color: var(--orange); }
+
+  .pricing-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 44px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .price-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 48px 44px;
+    margin-bottom: 36px;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .price-amount sup {
+    font-size: 32px;
+    vertical-align: super;
+    font-weight: 700;
+  }
+
+  .price-term {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .price-includes {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 36px;
+  }
+
+  .price-includes li {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .price-includes li:last-child { border-bottom: none; }
+
+  .price-includes li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .pricing-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1E1E1E;
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.7;
+  }
+
+  footer a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+  }
+
+  footer a:hover { color: var(--orange); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://square.link/u/4aQ1SF6Z" class="nav-logo">Real Estate <span>Related</span></a>
+  <a href="#get-started" class="btn btn--primary nav-cta">Get My License</a>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">For Real Estate Agents</span>
+    <h1>You've Been Doing This<br>for <em>Free</em> Long Enough.</h1>
+    <p class="hero-sub">
+      You already have the relationships. You already send the referrals. You already know the best pros in your market. Real Estate Related gives you the system to turn what you're already doing into a revenue stream and a tool your clients will use for years.
+    </p>
+    <a href="#get-started" class="btn btn--primary">Get My Resale License for $500</a>
+    <p class="hero-price-note">One-time annual license. No recurring platform fees.</p>
+  </div>
+</section>
+
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <p>Real estate agents are already earning <strong>thousands per year</strong> from their vendor networks. Real Estate Related gives you the turnkey system to do the same.</p>
+</div>
+
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <span class="section-label">The Problem</span>
+    <h2>Every day, you're sitting on a<br><em>goldmine you're giving away.</em></h2>
+    <p class="problem-intro">Think about how many times a week a client or past client asks you: "Do you know a good plumber?" "Who should I call for a roof?" "Is there a painter you trust?"</p>
+    <p>You give them a name. The vendor gets the job. And you get the satisfaction of being helpful and absolutely nothing else.</p>
+    <p>Meanwhile, that same vendor is probably paying Angi or HomeAdvisor $40 or $50 per lead to compete against five strangers for the same job. They are spending money to get cold leads from people who don't know them and don't trust them.</p>
+    <p>And you've been handing them warm, personal referrals, for free, every single week.</p>
+
+    <div class="problem-callout">
+      <p>"I never thought of it as a product. I was just being helpful. Then I realized I was essentially acting as their marketing director without charging anything for it."</p>
+    </div>
+
+    <p>There's also something else happening that no one talks about enough. Agents have a follow-up problem. Not because they don't care, but because they run out of good reasons to reach out. The check-in feels forced. The market update feels impersonal. So the relationship quietly fades after closing.</p>
+    <p>What if you had a genuinely useful tool to share? Something your clients would actually thank you for? Something that kept you present in their lives long after the transaction closed?</p>
+  </div>
+</section>
+
+
+<!-- SHIFT -->
+<div class="shift">
+  <div class="container">
+    <h2>What if the list you've been<br>giving away for free was actually<br><em>a product?</em></h2>
+    <p>And what if sharing it was also the best reason to call every past client you haven't talked to in months?</p>
+  </div>
+</div>
+
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="container">
+    <span class="section-label">The Solution</span>
+    <h2>Introducing Real Estate Related: your branded vendor directory and the commercial license to monetize it.</h2>
+    <p class="solution-highlight">Real Estate Related is a professional directory platform built exclusively for the real estate industry. Your profile is your curated "Digital Homeowner Toolbox," a shareable, branded list of the pros you trust, organized by category and accessible to your clients at any time.</p>
+    <p>When you purchase the resale license, you get the platform and the right to sell preferred placement spots to your vendors at whatever price you set. The suggested fee is $500 per vendor per year.</p>
+    <p>You keep 100% of what you collect from vendors. Real Estate Related is not a marketplace. There are no commissions, no cuts, no lead fees. It is a flat-fee system that you control.</p>
+    <p>Your vendors get something genuinely valuable in return: exclusive placement in your network, personal endorsement to your client base, and a professional profile that requires zero effort on their part to maintain. You do the work. They show up for the calls.</p>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container--wide">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Get Your License and Profile</h3>
+        <p>Purchase your $500 resale license. Submit your branding. Our team builds your professional Real Estate Related profile so you can share it immediately.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Sell Preferred Spots to Your Vendors</h3>
+        <p>Use the included scripts and templates to reach out to the vendors you already know. Offer them exclusive placement in your network. Collect $500 per vendor with a simple Square link.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Share Your Profile. Stay Top of Mind.</h3>
+        <p>Add your profile link to your email signature, social media, and closing packets. Every time a client needs a pro, they come back to you. Every referral reminds them who their agent is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DIGITAL MAYOR -->
+<section class="mayor">
+  <div class="container">
+    <div class="mayor-grid">
+      <div>
+        <span class="section-label">The Bigger Picture</span>
+        <h2>You're not just an agent.<br>You're the <em>digital mayor</em><br>of your community.</h2>
+        <p>People are starved for connection right now. They want to feel like they belong somewhere. They want to know the mechanic who won't take advantage of them, the florist who remembers their name, the coffee shop that becomes their spot.</p>
+        <p>A new homeowner isn't just buying a house. They are trying to put down roots. They want a tour guide to the place they just chose to call home.</p>
+        <p>The agent who shows up with a curated, trusted guide to the community is not just being helpful. They are handing someone the keys to belonging. That is a role worth owning. Real Estate Related is the tool that makes it sustainable.</p>
+      </div>
+      <div class="mayor-quote">
+        <p>"Everyone wants a village, but nobody wants to do the admin. Your clients need someone to build it for them. That person can be you."</p>
+        <cite>The Real Estate Related philosophy</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHAT'S INCLUDED -->
+<section class="included">
+  <div class="container--wide">
+    <span class="section-label" style="text-align:center; display:block;">What You Get</span>
+    <h2>Everything You Need to Sell,<br>Onboard, and Promote</h2>
+    <p class="included-intro">Your resale license comes with a complete done-for-you marketing kit so you never have to figure out what to say or how to ask.</p>
+    <div class="kit-grid">
+      <div class="kit-item">
+        <div class="kit-icon">🏠</div>
+        <div>
+          <h3>Your Branded Real Estate Related Profile</h3>
+          <p>A professional, shareable directory that lives online and represents your vendor network to every client you serve.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">📋</div>
+        <div>
+          <h3>Commercial Resale License</h3>
+          <p>The legal right to sell preferred vendor placements to your contacts and keep 100% of what you collect.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">📱</div>
+        <div>
+          <h3>Phone and Text Scripts</h3>
+          <p>Word-for-word scripts for reaching out to vendors you know and vendors you don't. Warm pitches and cold outreach both included.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">✉️</div>
+        <div>
+          <h3>Email Templates</h3>
+          <p>Pitch emails, onboarding emails, "you're live" launch emails, and renewal emails. The full sequence, ready to send.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🎨</div>
+        <div>
+          <h3>Canva Marketing Templates</h3>
+          <p>Door hanger templates, social media spotlights, email signature graphics, Facebook banners, and a price comparison chart for objection handling.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">💳</div>
+        <div>
+          <h3>Payment Collection Setup Guide</h3>
+          <p>Step-by-step instructions for setting up Square so vendors can pay you instantly via text link, QR code, or professional invoice.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🤝</div>
+        <div>
+          <h3>Partner Agreement Template</h3>
+          <p>A professional, plain-language agreement that documents the partnership and keeps everything clean and transparent for both sides.</p>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">⚡</div>
+        <div>
+          <h3>Objection Handling Cheat Sheet</h3>
+          <p>Ready answers for every "I'm already on Angi," "I don't have the budget," and "let me think about it" a vendor throws your way.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- REACH OUT -->
+<section class="reachout">
+  <div class="container--wide">
+    <h2>Stop Running Out of<br><em>Reasons to Reach Out.</em></h2>
+    <p class="reachout-intro">Your vendor profile is more than a directory. It's the most natural, useful follow-up call you'll ever make, and it works in every season of a client relationship.</p>
+    <div class="scenarios">
+      <div class="scenario">
+        <h3>The Past Client Touch-Back</h3>
+        <p>"I just finished building out my preferred vendor list and wanted to make sure you had it. It's got everyone I trust for everything from plumbers to pet groomers." That message has a reason to exist. And it reminds them you're still in their corner.</p>
+      </div>
+      <div class="scenario">
+        <h3>The Seasonal Check-In</h3>
+        <p>"Fall is a good time to get your HVAC serviced before winter. Here's my vendor list if you need a trusted recommendation." Now the check-in has substance behind it.</p>
+      </div>
+      <div class="scenario">
+        <h3>The New Client Welcome</h3>
+        <p>Every buyer at closing receives a link to your profile as part of their welcome packet. The transaction ends and the relationship continues.</p>
+      </div>
+      <div class="scenario">
+        <h3>The Networking Introduction</h3>
+        <p>When you meet someone new, sharing your Real Estate Related profile positions you immediately as the person who knows everyone in town. It's a leave-behind that actually gets used.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHO IT'S FOR -->
+<section class="forwhom">
+  <div class="container">
+    <h2>Is This Right for You?</h2>
+    <div class="forwhom-grid">
+      <div class="forwhom-card yes">
+        <h3>This is for you if...</h3>
+        <ul class="check-list">
+          <li>You already have vendors you trust and refer regularly</li>
+          <li>You want a professional way to present your network to clients</li>
+          <li>You're looking for ways to stay top of mind without being pushy</li>
+          <li>You want to add an income stream that doesn't require selling more homes</li>
+          <li>You're ready to be the most connected person in your market</li>
+        </ul>
+      </div>
+      <div class="forwhom-card no">
+        <h3>This is not for you if...</h3>
+        <ul class="check-list">
+          <li>You're brand new and haven't built any vendor relationships yet</li>
+          <li>You're not willing to have a few direct conversations with vendors</li>
+          <li>You're looking for a passive income tool that requires zero effort</li>
+          <li>You already have a polished, shareable vendor system that's working</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <h2>Questions Worth Answering</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <p class="faq-q">What exactly is the resale license?</p>
+        <p class="faq-a">It's your right to sell preferred placement spots on your Real Estate Related profile to your vendors. You set the price, you collect the payment, and you keep everything you earn. We handle profile fulfillment. When a vendor signs on, our team builds their profile for you.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How much can I charge vendors?</p>
+        <p class="faq-a">We suggest $500 per vendor per year, and the materials in your kit are built around that number. You are not locked into it. Some agents charge more in higher-cost markets. The math is simple: your first vendor sale covers your $500 license fee entirely.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">What if my vendors already pay for Angi or Yelp?</p>
+        <p class="faq-a">That's actually one of the easiest conversations to have. Those platforms charge a per-lead fee that grows as the vendor's business grows. Your platform is a flat $500, and the referrals come with a personal endorsement attached. Your objection handling cheat sheet covers this exact scenario word for word.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Do I have to manage the vendor profiles myself?</p>
+        <p class="faq-a">No. When a vendor pays and fills out the onboarding form, our fulfillment team builds their profile. You send the email, they fill out the form, and we take care of the rest. You are not the IT department here.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How do I actually collect money from vendors?</p>
+        <p class="faq-a">Your kit includes a step-by-step guide for setting up a Square account and creating a single checkout link you can text to a vendor in seconds. They pay via card, Apple Pay, or Google Pay. The receipt says "Marketing Services," which makes it a clean, professional, tax-deductible transaction for them.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Is this allowed in my market?</p>
+        <p class="faq-a">This is a flat-fee marketing partnership, not a referral fee arrangement. You are charging vendors for placement and exposure in your network, not a percentage of jobs closed. That distinction matters and the partnership agreement in your kit documents it clearly. As always, check with your broker if you have specific compliance questions in your state.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING / CTA -->
+<section class="pricing" id="get-started">
+  <div class="pricing-inner">
+    <h2>Ready to Get <em>Paid</em><br>for What You Already Do?</h2>
+    <p class="pricing-sub">One investment. Your own branded directory. A complete system for turning your vendor relationships into a real revenue stream.</p>
+
+    <div class="price-box">
+      <div class="price-amount"><sup>$</sup>500</div>
+      <p class="price-term">Annual Resale License</p>
+      <ul class="price-includes">
+        <li>Your branded Real Estate Related profile</li>
+        <li>Commercial resale license</li>
+        <li>Complete vendor sales kit (scripts, emails, templates)</li>
+        <li>Canva marketing templates</li>
+        <li>Payment collection setup guide</li>
+        <li>Partner agreement template</li>
+        <li>Objection handling cheat sheet</li>
+        <li>Vendor profile fulfillment handled for you</li>
+      </ul>
+      <a href="https://square.link/u/4aQ1SF6Z" class="btn btn--primary" style="width:100%; display:block; text-align:center; font-size:18px; padding:20px;">Get My Resale License</a>
+    </div>
+
+    <p class="pricing-note">Attendees of Kelli Smith's workshops at Rate Mortgage receive this license at $350. Use your workshop discount code at checkout.</p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2026 Real Estate Related &nbsp;|&nbsp;
+    <a href="https://square.link/u/4aQ1SF6Z">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="https://square.link/u/4aQ1SF6Z">Terms of Use</a> &nbsp;|&nbsp;
+    <a href="/cdn-cgi/l/email-protection#365e535a5a59764453575a53454257425344535a574253521855595b"><span class="__cf_email__" data-cfemail="f8909d949497b88a9d99949d8b8c998c9d8a9d94998c9d9cd69b9795">[email&#160;protected]</span></a>
+  </p>
+  <p style="margin-top:10px;">Real Estate Related is a marketing platform. Nothing on this page constitutes legal,
